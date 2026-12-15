@@ -1,3 +1,6 @@
 [submodule "external/HVI-CIDNet"]
 	path = external/HVI-CIDNet
 	url = https://github.com/Fediory/HVI-CIDNet.git
+[submodule "external/MILL"]
+	path = external/MILL
+	url = https://github.com/CVC-Color/MILL.git
