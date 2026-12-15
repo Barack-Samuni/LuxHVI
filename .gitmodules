@@ -1,0 +1,3 @@
+[submodule "external/HVI-CIDNet"]
+	path = external/HVI-CIDNet
+	url = https://github.com/Fediory/HVI-CIDNet.git
