@@ -22,7 +22,10 @@ class ImageMetrics:
         ).eval().to(self.device)
 
     @staticmethod
-    def _validate_inputs(enhanced, target):
+    def _validate_inputs(
+            enhanced: torch.Tensor,
+            target: torch.Tensor,
+    ) -> None:
         """Validate image dimensions, data types and pixel values."""
 
         if enhanced.shape != target.shape:
@@ -38,7 +41,9 @@ class ImageMetrics:
             if not image.is_floating_point():
                 raise TypeError("Expected floating-point images")
 
-            if not ((image >= 0) & (image <= 1)).all():
+            valid_pixels = torch.logical_and(image >= 0, image <= 1)
+
+            if not torch.all(valid_pixels).item():
                 raise ValueError("Expected finite pixel values in [0, 1]")
 
     @torch.inference_mode()
@@ -66,6 +71,9 @@ class ImageMetrics:
             target,
             data_range=1.0,
         )
+
+        if not isinstance(ssim, torch.Tensor):
+            raise TypeError("Expected SSIM to return a single tensor")
 
         # LPIPS
         lpips_score = self.lpips(
